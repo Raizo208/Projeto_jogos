@@ -1,0 +1,428 @@
+include <stdio.h>
+#include <stdlib.h>
+#include <locale.h>
+#include <windows.h>
+#include <time.h>
+
+int main()
+{
+	setlocale(LC_ALL, "Portuguese_Brazil.65001");
+	SetConsoleOutputCP(CP_UTF8);
+	SetConsoleCP(CP_UTF8);
+
+
+	int r = 0;
+	char r1;
+	char a;
+	int p1[2] = {1, 1};
+	int p2[2] = {1, 1};
+	int turno = 1;
+	int h, x, y, i, b;
+
+	while(r != 4)
+	{
+		printf("\nTITULO DO JOGO\n");
+		printf("1: Pergunta e resposta\n");
+		printf("2: Cobra na Caixa!\n");
+		printf("3: Gousmas war\n");
+		printf("4: Sair\n");
+		scanf("%d", &r);
+
+		if(r == 1)
+		{
+			do
+			{
+				printf("PERGUNTA E RESPOSTA\n");
+
+
+				r1 = 'z';
+				while(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd')
+				{
+					printf("1: Qual a cor favorita de Linus Torvalds?\n");
+					printf("a) Amarelo\nb) Verde\nc) Amaranto\nd) Vanguarda\n");
+					scanf(" %c", &r1);
+					if(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd') printf("Opcao invalida!\n\n");
+				}
+				if(r1 == 'a')
+				{
+					printf("Certo!\n\n");
+				}
+				else
+				{
+					printf("ERROUUUUUU!!!!\nResposta correta: a)Amarelo\n\n");
+				}
+
+				r1 = 'z';
+				while(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd')
+				{
+					printf("2: Quantas kcal possui uma unidade de ovo cozido?\n");
+					printf("a) 410kcal\nb) 220kcal\nc) 70kcal\nd) 32kcal\n");
+					scanf(" %c", &r1);
+					if(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd') printf("Opcao invalida!\n\n");
+				}
+				if(r1 == 'c')
+				{
+					printf("Certo!\n\n");
+				}
+				else
+				{
+					printf("ERROUUUUUU!!!!\nResposta correta: c) 70kcal\n\n");
+				}
+
+				r1 = 'z';
+				while(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd')
+				{
+					printf("3: Quem foi saladino?\n");
+					printf("a) dono do habibs\nb) jogador de futebol\nc) Rei do egito\nd) monarca africano\n");
+					scanf(" %c", &r1);
+					if(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd') printf("Opcao invalida!\n\n");
+				}
+				if(r1 == 'c')
+				{
+					printf("Certo!\n\n");
+				}
+				else
+				{
+					printf("ERROUUUUUU!!!!\nResposta correta: c)rei do egito\n\n");
+				}
+
+				r1 = 'z';
+				while(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd')
+				{
+					printf("4: Qual a causa da morte do cantor Sid Vicious?\n");
+					printf("a) suicidio\nb) overdose\nc) acidente de carro\nd) ele nao morreu\n");
+					scanf(" %c", &r1);
+					if(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd') printf("Opcao invalida!\n\n");
+				}
+				if(r1 == 'b')
+				{
+					printf("Certo!\n\n");
+				}
+				else
+				{
+					printf("ERROUUUUUU!!!!\nResposta correta: b) overdose\n\n");
+				}
+
+				r1 = 'z';
+				while(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd')
+				{
+					printf("5: Que numero estou pensando?\n");
+					printf("a)1\nb)2\nc)3\nd)582\n");
+					scanf(" %c", &r1);
+					if(r1 != 'a' && r1 != 'b' && r1 != 'c' && r1 != 'd') printf("Opcao invalida!\n\n");
+				}
+				if(r1 == 'a')
+				{
+					printf("Certo!\n\n");
+				}
+				else
+				{
+					printf("ERROUUUUUU!!!!\nResposta correta: a) \n\n");
+				}
+
+				a = 'z';
+				while(a != 's' && a != 'n')
+				{
+					printf("Voce quer jogar de novo ?  s/n\n");
+					scanf(" %c", &a);
+				}
+			}
+			while(a == 's');
+		}
+		else if(r == 2)
+		{
+			do
+			{
+				printf("\n COBRA NA CAIXA \n");
+				printf("Fuja da tumba! Encontre o botao, mas cuidado com a cobra!\n\n");
+
+				int pl1 = 0, pl2 = 0;
+
+				while(pl1 < 1 || pl2 > 7)
+				{
+					printf("Nomes disponiveis:\n1-Linus\n2-Obiwan\n3-Gepeto\n4-Sonic\n5-Fausto\n6-Nero\n7-Fyodor\n");
+					printf("Jogador 1, escolha um numero (1 a 7): ");
+					scanf("%d", &pl1);
+				}
+				while(pl2 < 1 || pl2 > 7 || pl2 == pl1)
+				{
+					printf("Jogador 2, escolha um numero diferente (1 a 7): ");
+					scanf("%d", &pl2);
+				}
+
+				int turno_cobra = rand() % 2;
+				int botao = (rand() % 5) + 1;
+				int cobra;
+				do
+				{
+					cobra = (rand() % 5) + 1;
+				}
+				while(cobra == botao);
+
+				int c1 = 0, c2 = 0, c3 = 0, c4 = 0, c5 = 0;
+				int acabou = 0;
+				int esc;
+
+				while(acabou == 0)
+				{
+					printf("\nTurno do Jogador %d\n", (turno_cobra % 2 == 0) ? 1 : 2);
+					esc = 0;
+
+					while(esc < 1 || esc > 5)
+					{
+						printf("Escolha uma caixa (1 a 5): ");
+						scanf("%d", &esc);
+
+						if (esc == 1 && c1 == 1)
+						{
+							printf("Caixa ja aberta!\n");
+							esc = 0;
+						}
+						else if (esc == 2 && c2 == 1)
+						{
+							printf("Caixa ja aberta!\n");
+							esc = 0;
+						}
+						else if (esc == 3 && c3 == 1)
+						{
+							printf("Caixa ja aberta!\n");
+							esc = 0;
+						}
+						else if (esc == 4 && c4 == 1)
+						{
+							printf("Caixa ja aberta!\n");
+							esc = 0;
+						}
+						else if (esc == 5 && c5 == 1)
+						{
+							printf("Caixa ja aberta!\n");
+							esc = 0;
+						}
+					}
+
+					if(esc == 1) c1 = 1;
+					if(esc == 2) c2 = 1;
+					if(esc == 3) c3 = 1;
+					if(esc == 4) c4 = 1;
+					if(esc == 5) c5 = 1;
+
+					if(esc == botao)
+					{
+						printf("VOCE ACHOU O BOTAO! Jogador %d VENCEU!\n", (turno_cobra % 2 == 0) ? 1 : 2);
+						acabou = 1;
+					}
+					else if (esc == cobra)
+					{
+						printf("COBRA! Jogador %d PERDEU!\n", (turno_cobra % 2 == 0) ? 1 : 2);
+						acabou = 1;
+					}
+					else
+					{
+						printf("A caixa estava vazia! Passa a vez.\n");
+						turno_cobra++;
+					}
+				}
+
+				a = 'z';
+				while(a != 's' && a != 'n')
+				{
+					printf("\nVoce quer jogar de novo ?  s/n\n");
+					scanf(" %c", &a);
+				}
+			}
+			while(a == 's');
+		}
+		else if(r == 3)
+		{
+			do
+			{
+				printf("GOUSMAS WAR\n");
+				printf("Atacar transfere furia. Furia maior que 5 explode a gousma!\n");
+
+				p1[0] = 1;
+				p1[1] = 1;
+				p2[0] = 1;
+				p2[1] = 1;
+				turno = 1;
+
+				while((p1[0] != 0 || p1[1] != 0) && (p2[0] != 0 || p2[1] != 0))
+				{
+					system("cls");
+					printf("GOUSMA CLAUDIO %d\n", p1[0]);
+					printf("GOUSMA CLEBER %d\n", p1[1]);
+					printf("GOUSMA ALDO %d\n", p2[0]);
+					printf("GOUSMA ANGLO %d\n\n", p2[1]);
+
+					h = 0;
+					while(h != 1 && h != 2)
+					{
+						printf("Oque voce quer fazer? jogador %d\n", turno);
+						printf("1- Atacar\n2- Dividir\n");
+						scanf("%d", &h);
+					}
+
+					if(turno == 1)
+					{
+						if(h == 1)
+						{
+							x = -1;
+							while(x != 0 && x != 1)
+							{
+								printf("escolha com qual Gousma voce quer atacar. 0 - CLAUDIO / 1 - CLEBER\n");
+								scanf("%d", &x);
+								if(x == 0 && p1[0] == 0)
+								{
+									printf("Destruida!\n");
+									x = -1;
+								}
+								if(x == 1 && p1[1] == 0)
+								{
+									printf("Destruida!\n");
+									x = -1;
+								}
+							}
+							y = -1;
+							while(y != 0 && y != 1)
+							{
+								printf("escolha qual Gousma voce quer atacar. 0 - ALDO / 1 - ANGLO\n");
+								scanf("%d", &y);
+								if(y == 0 && p2[0] == 0)
+								{
+									printf("Ja destruida!\n");
+									y = -1;
+								}
+								if(y == 1 && p2[1] == 0)
+								{
+									printf("Ja destruida!\n");
+									y = -1;
+								}
+							}
+							p2[y] += p1[x];
+						}
+						else if(h == 2)
+						{
+							i = -1;
+							while(i != 0 && i != 1)
+							{
+								printf("Qual a gousma doadora? 0 - CLAUDIO / 1 - CLEBER\n");
+								scanf("%d", &i);
+								if(i == 0 && p1[0] <= 1)
+								{
+									printf("Nao tem furia suficiente!\n");
+									i = -1;
+								}
+								if(i == 1 && p1[1] <= 1)
+								{
+									printf("Nao tem furia suficiente!\n");
+									i = -1;
+								}
+							}
+							b = 0;
+							while(b < 1 || b >= p1[i])
+							{
+								printf("Quantos pontos de furia quer doar (maximo %d)?\n", p1[i] - 1);
+								scanf("%d", &b);
+							}
+							p1[i] -= b;
+							if(i == 0) p1[1] += b;
+							else p1[0] += b;
+						}
+					}
+					else
+					{
+						if(h == 1)
+						{
+							x = -1;
+							while(x != 0 && x != 1)
+							{
+								printf("escolha com qual Gousma voce quer atacar. 0 - ALDO / 1 - ANGLO\n");
+								scanf("%d", &x);
+								if(x == 0 && p2[0] == 0)
+								{
+									printf("Destruida!\n");
+									x = -1;
+								}
+								if(x == 1 && p2[1] == 0)
+								{
+									printf("Destruida!\n");
+									x = -1;
+								}
+							}
+							y = -1;
+							while(y != 0 && y != 1)
+							{
+								printf("escolha qual Gousma voce quer atacar. 0 - CLAUDIO / 1 - CLEBER\n");
+								scanf("%d", &y);
+								if(y == 0 && p1[0] == 0)
+								{
+									printf("Ja destruida!\n");
+									y = -1;
+								}
+								if(y == 1 && p1[1] == 0)
+								{
+									printf("Ja destruida!\n");
+									y = -1;
+								}
+							}
+							p1[y] += p2[x];
+						}
+						else if(h == 2)
+						{
+							i = -1;
+							while(i != 0 && i != 1)
+							{
+								printf("Qual a gousma doadora? 0 - ALDO / 1 - ANGLO\n");
+								scanf("%d", &i);
+								if(i == 0 && p2[0] <= 1)
+								{
+									printf("Nao tem furia suficiente!\n");
+									i = -1;
+								}
+								if(i == 1 && p2[1] <= 1)
+								{
+									printf("Nao tem furia suficiente!\n");
+									i = -1;
+								}
+							}
+							b = 0;
+							while(b < 1 || b >= p2[i])
+							{
+								printf("Quantos pontos de furia quer doar (maximo %d)?\n", p2[i] - 1);
+								scanf("%d", &b);
+							}
+							p2[i] -= b;
+							if(i == 0) p2[1] += b;
+							else p2[0] += b;
+						}
+					}
+
+					if(p1[1] > 5) p1[1] = 0;
+					if(p1[0] > 5) p1[0] = 0;
+					if(p2[0] > 5) p2[0] = 0;
+					if(p2[1] > 5) p2[1] = 0;
+
+					if(turno == 1) turno++;
+					else turno--;
+				}
+
+				if (p1[0] == 0 && p1[1] == 0)
+				{
+					printf("\nJOGADOR 2 VENCEU! As gousmas do Jogador 1 foram destruidas.\n");
+				}
+				else
+				{
+					printf("\nJOGADOR 1 VENCEU! As gousmas do Jogador 2 foram destruidas.\n");
+				}
+
+				a = 'z';
+				while(a != 's' && a != 'n')
+				{
+					printf("\nVoce quer jogar de novo ?  s/n\n");
+					scanf(" %c", &a);
+				}
+			}
+			while(a == 's');
+		}
+	}
+	return 0;
+}
